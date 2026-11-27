@@ -101,6 +101,13 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
     items.forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-n') === n); });
     svg.classList.toggle('has-on', !!n);
   }
+  document.querySelectorAll('.map-pt').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var t = document.getElementById('w' + el.getAttribute('data-n'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   items.forEach(function (el) {
     el.addEventListener('mouseenter', function () { set(el.getAttribute('data-n')); });
     el.addEventListener('mouseleave', function () { set(null); });
