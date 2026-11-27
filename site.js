@@ -50,7 +50,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
 
   // kursor
   if (fine) {
-    var c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>Zobacz</span>';
+    var c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>' + (document.documentElement.lang === 'en' ? 'View' : 'Zobacz') + '</span>';
     document.body.appendChild(c); document.documentElement.classList.add('has-cursor');
     var x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
     addEventListener('mousemove', function (e) { x = e.clientX; y = e.clientY; c.classList.remove('hide'); }, { passive: true });
@@ -60,7 +60,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
       var t = e.target;
       var big = t.closest && t.closest('.work .ph, .pano');
       var lnk = !big && t.closest && t.closest('a, button');
-      if (big) { var w = big.closest('.work'); var h = w && w.querySelector('h3'); c.firstChild.textContent = h ? h.textContent : 'Inwestycje'; }
+      if (big) { var w = big.closest('.work'); var h = w && w.querySelector('h3'); c.firstChild.textContent = h ? h.textContent : (document.documentElement.lang === 'en' ? 'Projects' : 'Inwestycje'); }
       c.classList.toggle('big', !!big); c.classList.toggle('link', !!lnk);
     });
   }
@@ -91,4 +91,20 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
     hdr.classList.toggle('hide', y > last && y > 160);
     last = y;
   }, { passive: true });
+})();
+
+/* mapa: podświetlanie punktu i listy */
+(function () {
+  var svg = document.querySelector('.map-svg'); if (!svg) return;
+  var items = document.querySelectorAll('.map-pt, .map-list a');
+  function set(n) {
+    items.forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-n') === n); });
+    svg.classList.toggle('has-on', !!n);
+  }
+  items.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { set(el.getAttribute('data-n')); });
+    el.addEventListener('mouseleave', function () { set(null); });
+    el.addEventListener('focus', function () { set(el.getAttribute('data-n')); });
+    el.addEventListener('blur', function () { set(null); });
+  });
 })();
