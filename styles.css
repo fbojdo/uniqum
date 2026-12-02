@@ -966,3 +966,7 @@ body.lb-on{overflow:hidden}
 @media(max-width:560px){.ab .ab-statement{font-size:clamp(36px,11vw,52px)!important}.ab-head{padding-top:96px!important}.ab-person figure{width:44%!important}.rmap{max-width:100%!important}}
 .rmap-attr{right:auto;left:6px}
 .rmap-grid{margin-top:0!important}.rmap-sec{padding-top:clamp(8px,1vw,16px)}
+/* O nas: akapity pod nagłówkiem na całą szerokość */
+.ab-head .ab-deck{grid-column:1/-1!important;grid-row:2!important;max-width:none!important;margin-top:clamp(28px,3vw,48px)!important;padding-bottom:0!important;gap:10px!important}
+.ab-head .ab-lead{font-size:clamp(18px,1.6vw,26px)!important;max-width:none}
+.ab-head .ab-intro{border-top:0!important;padding-top:0!important;font-size:clamp(14px,1.05vw,17px)!important;max-width:none}
