@@ -948,3 +948,20 @@ body.lb-on{overflow:hidden}
 .rm-l{transform:translate(calc(-100% + 12px),-12px)}
 .rm-name{font-size:12px;padding:3px 6px}
 @media(max-width:1024px){.rmap{justify-self:start;width:100%;max-width:460px}.rmap-side,.rmap{grid-column:1/-1!important}}
+/* ===== O nas — kompresja wysokości ===== */
+.ab-head{padding-top:clamp(108px,9vw,132px)!important;padding-bottom:clamp(48px,5vw,80px)!important}
+.ab .ab-statement{font-size:clamp(40px,5.6vw,100px)!important}
+.ab-list{padding-bottom:clamp(56px,6vw,96px)!important}
+.ab-item{padding:clamp(16px,1.6vw,24px) 0!important}
+.ab-item h2{font-size:clamp(24px,2.3vw,38px)!important}
+.rmap-sec{padding-bottom:clamp(56px,6vw,96px)!important}
+.rmap-grid{margin-top:clamp(24px,2.6vw,40px)!important}
+.rmap{width:min(100%,400px)!important}
+.map-h{font-size:clamp(28px,2.8vw,46px)!important}
+.ab-dark{padding:clamp(24px,2.4vw,36px) 0 clamp(64px,6vw,104px)!important}
+.ab-quote{margin:clamp(32px,3.6vw,60px) 0 clamp(56px,6vw,104px)!important;font-size:clamp(26px,3vw,50px)!important}
+.ab-people{margin-top:clamp(28px,3vw,44px)!important}
+.ab-person p{font-size:14px!important;margin-top:12px!important}
+@media(max-width:1024px){.ab-person+.ab-person{margin-top:40px!important}}
+@media(max-width:560px){.ab .ab-statement{font-size:clamp(36px,11vw,52px)!important}.ab-head{padding-top:96px!important}.ab-person figure{width:44%!important}.rmap{max-width:100%!important}}
+.rmap-attr{right:auto;left:6px}
