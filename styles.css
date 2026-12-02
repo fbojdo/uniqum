@@ -965,3 +965,4 @@ body.lb-on{overflow:hidden}
 @media(max-width:1024px){.ab-person+.ab-person{margin-top:40px!important}}
 @media(max-width:560px){.ab .ab-statement{font-size:clamp(36px,11vw,52px)!important}.ab-head{padding-top:96px!important}.ab-person figure{width:44%!important}.rmap{max-width:100%!important}}
 .rmap-attr{right:auto;left:6px}
+.rmap-grid{margin-top:0!important}.rmap-sec{padding-top:clamp(8px,1vw,16px)}
