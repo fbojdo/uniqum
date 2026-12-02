@@ -882,3 +882,58 @@ body.home{display:block!important;height:auto!important;overflow:visible!importa
 }
 .dark-page .legal{color:rgba(242,238,231,.3)!important}
 .dark-page .legal b{color:rgba(242,238,231,.5)!important}
+/* ===== Mapa (O nas) — realna mapa w kolorach strony ===== */
+.rmap-sec{padding:0 0 clamp(96px,11vw,168px)}
+.rmap-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);margin-top:clamp(36px,4vw,64px);align-items:start}
+.rmap-side{grid-column:1/4}
+.rmap{grid-column:4/13;position:relative;overflow:hidden;background:var(--stone);border:1px solid var(--line)}
+.rmap-tiles{position:absolute;inset:0;filter:grayscale(1) contrast(.9) brightness(1.03)}
+.rmap-tiles img{position:absolute;display:block;max-width:none;user-select:none;pointer-events:none}
+.rmap::after{content:"";position:absolute;inset:0;background:#E7E1D7;mix-blend-mode:multiply;pointer-events:none;z-index:1}
+.rm-pt,.rm-dot{position:absolute;z-index:2}
+.rm-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink)}
+.rm-pt{display:flex;align-items:center;gap:10px;transform:translate(-15px,-15px);color:var(--ink);text-decoration:none}
+.rm-l{flex-direction:row-reverse;transform:translate(calc(-100% + 15px),-15px)}
+.rm-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#F2EEE7;display:grid;place-items:center;font-size:11px;font-weight:500;letter-spacing:.02em;transition:background .3s,transform .3s}
+.rm-name{font-size:14px;line-height:1;white-space:nowrap;padding:5px 7px;background:rgba(243,240,234,.86);transition:color .3s}
+.rm-pt:hover .rm-n{background:var(--accent);transform:scale(1.12)}
+.rm-pt:hover .rm-name{color:var(--accent)}
+.rmap-attr{position:absolute;right:6px;bottom:4px;z-index:2;font-size:9px;letter-spacing:.02em;color:rgba(22,21,20,.5)}
+@media(max-width:1024px){.rmap-side,.rmap{grid-column:1/-1}.rmap{margin-top:32px}}
+@media(max-width:600px){.rm-name{font-size:11px;padding:3px 5px}.rm-n{width:24px;height:24px;font-size:10px}.rm-pt{gap:6px;transform:translate(-12px,-12px)}.rm-l{transform:translate(calc(-100% + 12px),-12px)}}
+
+/* ===== Inwestycje: kadry ===== */
+#w05 .ph img{object-position:50% 88%!important}
+#w02 .ph img{scale:1.2;transform-origin:50% 58%}
+#w07 .ph img,#w08 .ph img{object-position:50% 34%!important}
+.work .ph{cursor:zoom-in}
+
+/* ===== Galeria (lightbox) ===== */
+.lb{position:fixed;inset:0;z-index:200;background:#161514;color:#F2EEE7;display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .45s ease}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad,4vw)}
+.lb-count{font-size:12px;letter-spacing:.14em;color:rgba(242,238,231,.55);font-variant-numeric:tabular-nums}
+.lb button{appearance:none;background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.lb-close{font-size:13px;letter-spacing:.06em;padding:8px 0}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 clamp(56px,7vw,120px)}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;transition:opacity .35s ease}
+.lb-stage img.fade{opacity:0}
+.lb-prev,.lb-next{position:absolute;top:0;bottom:0;width:clamp(56px,7vw,120px);display:grid;place-items:center;font-size:26px;font-weight:200;color:rgba(242,238,231,.7)}
+.lb-prev{left:0}.lb-next{right:0}
+.lb-prev:hover,.lb-next:hover{color:#F2EEE7}
+.lb-cap{display:flex;align-items:baseline;gap:16px;padding:22px var(--pad,4vw) calc(26px + env(safe-area-inset-bottom))}
+.lb-cap .n{font-size:11px;letter-spacing:.14em;color:rgba(242,238,231,.45)}
+.lb-cap .t{font-size:clamp(20px,2vw,30px);font-weight:300;letter-spacing:-.03em}
+.lb-cap .a{font-size:13px;color:rgba(242,238,231,.55)}
+@media(max-width:700px){.lb-stage{padding:0}.lb-prev,.lb-next{width:44px;background:none}.lb-cap{flex-wrap:wrap;row-gap:4px}}
+body.lb-on{overflow:hidden}
+
+/* ===== Kontakt — jedna lewa oś, kontakty jeden pod drugim ===== */
+@media(min-width:901px){
+ .dark-page main.contact-page .ct.ct-split{padding-left:calc(var(--pad) + (100% - 2*var(--pad))*.08)!important;padding-top:calc(76px + clamp(88px,20vh,220px))!important;padding-bottom:clamp(96px,18vh,200px)!important}
+ .ct-split .ct-title{font-size:clamp(44px,5.6vw,108px)!important}
+ .ct-split .ct-grid{margin-top:clamp(32px,3.6vw,56px)!important}
+ .ct-split .ct-main{flex-direction:column!important;align-items:flex-start;row-gap:10px!important}
+ .ct-split .ct-big{font-size:clamp(20px,2.1vw,36px)!important}
+}
+.dark-page .legal{border-top:1px solid rgba(242,238,231,.2)!important}

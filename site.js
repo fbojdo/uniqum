@@ -115,3 +115,59 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
     el.addEventListener('blur', function () { set(null); });
   });
 })();
+
+/* galeria inwestycji */
+(function () {
+  var works = [].slice.call(document.querySelectorAll('.works .work'));
+  if (!works.length) return;
+  var en = document.documentElement.lang === 'en';
+  var items = works.map(function (w) {
+    var img = w.querySelector('.ph img');
+    return { src: img && img.getAttribute('src'), n: (w.querySelector('.cap .mono') || {}).textContent || '',
+             t: (w.querySelector('.cap h3') || {}).textContent || '', a: (w.querySelector('.cap .addr') || {}).textContent || '' };
+  });
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<div class="lb-top"><span class="lb-count"></span><button class="lb-close" type="button">' + (en ? 'Close' : 'Zamknij') + ' ✕</button></div>' +
+    '<div class="lb-stage"><button class="lb-prev" type="button" aria-label="' + (en ? 'Previous' : 'Poprzednie') + '">←</button><img alt=""><button class="lb-next" type="button" aria-label="' + (en ? 'Next' : 'Następne') + '">→</button></div>' +
+    '<div class="lb-cap"><span class="n"></span><span class="t"></span><span class="a"></span></div>';
+  document.body.appendChild(lb);
+  var im = lb.querySelector('img'), cur = 0, last = null;
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var it = items[cur];
+    im.classList.add('fade');
+    setTimeout(function () {
+      im.src = it.src; im.alt = it.t;
+      lb.querySelector('.n').textContent = it.n;
+      lb.querySelector('.t').textContent = it.t;
+      lb.querySelector('.a').textContent = it.a;
+      lb.querySelector('.lb-count').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      im.onload = function () { im.classList.remove('fade'); };
+      if (im.complete) im.classList.remove('fade');
+    }, lb.classList.contains('open') ? 200 : 0);
+  }
+  function open(i) { last = document.activeElement; show(i); lb.classList.add('open'); document.body.classList.add('lb-on'); lb.querySelector('.lb-close').focus(); }
+  function close() { lb.classList.remove('open'); document.body.classList.remove('lb-on'); if (last) last.focus(); }
+  works.forEach(function (w, i) {
+    var ph = w.querySelector('.ph'); if (!ph) return;
+    ph.setAttribute('role', 'button'); ph.setAttribute('tabindex', '0');
+    ph.setAttribute('aria-label', (en ? 'Open gallery: ' : 'Otwórz galerię: ') + items[i].t);
+    ph.addEventListener('click', function () { open(i); });
+    ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();
