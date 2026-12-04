@@ -1044,3 +1044,17 @@ body.lb-on{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.ui-on .ui-intro{display:none}}
 /* 6 Sierpnia: widoczny parter */
 #w08 .ph img{object-position:50% 80%!important}
+/* ===== Polityka prywatności ===== */
+.page-pp main.pp-page{display:block!important;min-height:0!important}
+.pp{padding-top:clamp(120px,12vw,168px);padding-bottom:clamp(64px,7vw,112px)}
+.pp-h{margin:0 0 clamp(28px,3vw,48px);font-family:var(--head);font-weight:300;font-size:clamp(36px,4.4vw,72px);line-height:1;letter-spacing:-.045em}
+.pp-txt{max-width:68ch;display:flex;flex-direction:column;gap:16px}
+.pp-txt p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+.pp-txt b{color:var(--ink);font-weight:500}
+.pp-txt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pp-date{font-size:12px!important;margin-top:8px!important}
+/* link w stopce */
+.legal .pp-link{color:inherit;opacity:.85;text-decoration:none;white-space:nowrap;transition:opacity .3s}
+.legal .pp-link:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.pp-h{font-weight:300!important}
+.legal .pp-link::before{content:"·";margin:0 .5em 0 .35em;display:inline-block}
