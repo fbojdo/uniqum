@@ -147,7 +147,25 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
       if (im.complete) im.classList.remove('fade');
     }, lb.classList.contains('open') ? 200 : 0);
   }
-  function open(i) { last = document.activeElement; show(i); lb.classList.add('open'); document.body.classList.add('lb-on'); lb.querySelector('.lb-close').focus(); }
+  function open(i) {
+    last = document.activeElement;
+    var src = works[i].querySelector('.ph img'), from = src && src.getBoundingClientRect();
+    show(i); lb.classList.add('open'); document.body.classList.add('lb-on'); lb.querySelector('.lb-close').focus();
+    if (!from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    im.classList.remove('fade'); im.src = items[i].src;
+    requestAnimationFrame(function () {
+      var to = im.getBoundingClientRect(); if (!to.width) return;
+      var sx = from.width / to.width, sy = from.height / to.height, s = Math.max(sx, sy);
+      im.style.transformOrigin = '0 0';
+      im.style.transform = 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + s + ')';
+      im.style.clipPath = 'inset(0 ' + Math.max(0, (1 - sx / s) * 100) + '% ' + Math.max(0, (1 - sy / s) * 100) + '% 0)';
+      void im.offsetWidth;
+      im.classList.add('fly');
+      im.style.transition = 'transform .7s cubic-bezier(.2,.75,.15,1), clip-path .7s cubic-bezier(.2,.75,.15,1)';
+      im.style.transform = ''; im.style.clipPath = '';
+      setTimeout(function () { im.classList.remove('fly'); im.style.transition = ''; im.style.transformOrigin = ''; }, 750);
+    });
+  }
   function close() { lb.classList.remove('open'); document.body.classList.remove('lb-on'); if (last) last.focus(); }
   works.forEach(function (w, i) {
     var ph = w.querySelector('.ph'); if (!ph) return;
@@ -194,4 +212,53 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', function () { vh = window.innerHeight; req(); });
   upd();
+})();
+
+/* 4. rysowane linie sekcji */
+(function () {
+  var els = document.querySelectorAll('.draw');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('drawn'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* 6. podgląd zdjęcia projektu po najechaniu na punkt mapy */
+(function () {
+  var map = document.querySelector('.rmap'); if (!map) return;
+  var pre = location.pathname.indexOf('/en/') > -1 ? '../' : '';
+  var IMG = { '01': 't17', '02': 'n75', '03': 'roosevelta-18', '04': 'wschodnia-19-realizacja', '05': 'lakowa-12', '06': 'pomorska-10', '07': 'lakowa-14', '08': '6-sierpnia-37' };
+  var box = document.createElement('div'); box.className = 'rm-prev'; box.innerHTML = '<img alt="">';
+  map.appendChild(box); var im = box.querySelector('img');
+  map.querySelectorAll('.rm-pt').forEach(function (a) {
+    var n = (a.getAttribute('href') || '').split('#w')[1];
+    if (!IMG[n]) return;
+    var pic = new Image(); pic.src = pre + 'img/' + IMG[n] + '.jpg';
+    a.addEventListener('mouseenter', function () {
+      im.src = pic.src;
+      var mr = map.getBoundingClientRect(), r = a.querySelector('.rm-n').getBoundingClientRect();
+      var x = r.left - mr.left + r.width / 2 - 90, y = r.top - mr.top - 135 - 10;
+      if (y < 6) y = r.bottom - mr.top + 10;
+      x = Math.max(6, Math.min(mr.width - 186, x));
+      box.style.left = x + 'px'; box.style.top = y + 'px';
+      box.classList.add('on');
+    });
+    a.addEventListener('mouseleave', function () { box.classList.remove('on'); });
+  });
+})();
+
+/* 10. magnetyczne dane kontaktowe */
+(function () {
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.ct-big'); if (!els.length) return;
+  window.addEventListener('mousemove', function (e) {
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var near = Math.abs(dx) < r.width / 2 + 60 && Math.abs(dy) < r.height / 2 + 40;
+      el.style.transform = near ? 'translate(' + (dx * .12).toFixed(1) + 'px,' + (dy * .3).toFixed(1) + 'px)' : '';
+    });
+  }, { passive: true });
 })();
