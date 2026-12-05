@@ -1113,3 +1113,22 @@ body.lb-on{overflow:hidden}
 @media(min-width:901px){.a2-plist{gap:20px clamp(22px,2.2vw,44px)!important;flex-wrap:nowrap;justify-content:space-between}}
 @media(min-width:901px){.a2-plist{flex-wrap:wrap!important;justify-content:flex-start!important;gap:26px clamp(32px,3.2vw,60px)!important}}
 .a2-partners .a2-lbl{line-height:1.6}
+/* ===== Przejścia między stronami: spokojne przenikanie ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .5s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hdr{view-transition-name:hdr}
+::view-transition-group(hdr){animation-duration:.6s}
+.vt body{animation:none!important}
+/* starsze przeglądarki: wygaszanie tylko treści, nagłówek stoi */
+body{animation:none!important;transition:none!important}
+body.leaving{opacity:1!important}
+html:not(.vt) main,html:not(.vt) .legal{animation:pageIn2 .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageIn2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main,.legal{transition:opacity .5s ease,transform .5s ease}
+body.leaving main,body.leaving .legal{opacity:0;transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html:not(.vt) main,html:not(.vt) .legal{animation:none}}
+body.leaving main,body.leaving .legal{animation:pageOut2 .5s cubic-bezier(.4,0,.2,1) both!important}
+@keyframes pageOut2{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}

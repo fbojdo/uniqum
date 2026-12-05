@@ -74,10 +74,12 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
     var href = a.getAttribute('href');
     if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|https?:)/.test(href) || a.target === '_blank' || e.metaKey || e.ctrlKey) return;
     if (href.split('#')[0] === location.pathname.split('/').pop()) return;
+    try { sessionStorage.setItem('pt', '1'); } catch (er) {}
+    if (document.documentElement.classList.contains('vt')) return; // przeglądarka zrobi płynne przejście sama
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (er) {}
     document.body.classList.add('leaving');
-    setTimeout(function () { location.href = href; }, 380);
+    setTimeout(function () { location.href = href; }, 520);
   });
   addEventListener('pageshow', function (e) { if (e.persisted) document.body.classList.remove('leaving'); });
 })();
