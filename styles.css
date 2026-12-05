@@ -1112,3 +1112,4 @@ body.lb-on{overflow:hidden}
 .a2-plist .pl-cap:hover span{opacity:.95}
 @media(min-width:901px){.a2-plist{gap:20px clamp(22px,2.2vw,44px)!important;flex-wrap:nowrap;justify-content:space-between}}
 @media(min-width:901px){.a2-plist{flex-wrap:wrap!important;justify-content:flex-start!important;gap:26px clamp(32px,3.2vw,60px)!important}}
+.a2-partners .a2-lbl{line-height:1.6}
