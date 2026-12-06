@@ -1132,3 +1132,7 @@ body.leaving main,body.leaving .legal{opacity:0;transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html:not(.vt) main,html:not(.vt) .legal{animation:none}}
 body.leaving main,body.leaving .legal{animation:pageOut2 .5s cubic-bezier(.4,0,.2,1) both!important}
 @keyframes pageOut2{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
+/* bez animacji odsłaniania dla treści widocznej od razu */
+.instant .rv,.instant .rv *,.instant .rv::before,.instant .rv *::before,.instant .draw::before,.instant .a2-pillar::after{transition:none!important}
+/* nagłówki podstron widoczne od razu (bez drugiego „wjazdu” po przejściu) */
+.inv-page .page-head .ln i,.inv-page .page-head .ln,.dark-page .ct-title .ln i,.dark-page .ct-title .ln,.page-pp .ln i{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}

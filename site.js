@@ -1,3 +1,11 @@
+/* treść widoczna od razu po wejściu — bez ponownego „odsłaniania” po przejściu strony */
+(function () {
+  var h = window.innerHeight, root = document.documentElement;
+  root.classList.add('instant');
+  document.querySelectorAll('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < h * 0.94) el.classList.add('in'); });
+  document.querySelectorAll('.draw').forEach(function (el) { if (el.getBoundingClientRect().top < h * 0.88) el.classList.add('drawn'); });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('instant'); }); });
+})();
 (function () {
   var hdr = document.querySelector('.hdr');
   var px = document.querySelectorAll('[data-parallax]');
