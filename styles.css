@@ -1140,3 +1140,34 @@ body.leaving main,body.leaving .legal{animation:pageOut2 .5s cubic-bezier(.4,0,.
 .instant .rv,.instant .rv *,.instant .rv::before,.instant .rv *::before,.instant .draw::before,.instant .a2-pillar::after{transition:none!important}
 /* nagłówki podstron widoczne od razu (bez drugiego „wjazdu” po przejściu) */
 .inv-page .page-head .ln i,.inv-page .page-head .ln,.dark-page .ct-title .ln i,.dark-page .ct-title .ln,.page-pp .ln i{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
+/* ===== 6. Tekstura papieru ===== */
+body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media print{body::after{display:none}}
+
+/* ===== 7. Duże numery w Inwestycjach ===== */
+.inv-page .work .cap{grid-template-columns:1fr!important;row-gap:2px!important}
+.inv-page .work .cap .mono{font-family:var(--head);font-size:clamp(28px,2.5vw,42px)!important;font-weight:300;letter-spacing:-.04em!important;line-height:1;color:#BDB6AC!important;margin:2px 0 6px;transition:color .5s}
+.inv-page .work:hover .cap .mono{color:var(--ink)!important}
+
+/* ===== 10. Łódź na żywo w stopce ===== */
+.legal .lz{margin-left:auto;display:inline-flex;gap:.6em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legal .lz>span+span::before{content:"·";margin-right:.6em;opacity:.7}
+.legal .lz>span:empty{display:none}
+@media(max-width:700px){.legal .lz{margin-left:0}}
+
+/* ===== 11. Kropka w logo ===== */
+.lg-dot{font-style:normal;display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .4s}
+.logo:hover .lg-dot{transform:translate(.08em,-.32em);color:var(--accent)}
+.logo:hover .lg-dot{animation:dotHop .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes dotHop{0%{transform:none}40%{transform:translate(.06em,-.42em)}70%{transform:translate(.08em,-.06em)}100%{transform:translate(.08em,0)}}
+.ui-logo .lg-dot{animation:dotIn .7s cubic-bezier(.3,1.5,.5,1) .55s both}
+@keyframes dotIn{from{transform:translateY(-.6em);opacity:0}to{transform:none;opacity:1}}
+.inv-page .work .cap>*{grid-column:1/-1!important;justify-self:start!important;text-align:left!important}
+.legal .wrap{display:flex!important;flex-wrap:wrap;align-items:baseline}
+.legal .lz{margin-left:auto!important;padding-left:24px}
+@media(max-width:700px){.legal .lz{margin-left:0!important;padding-left:0}}
+.inv-page .work .cap .mono{font-size:clamp(22px,1.9vw,30px)!important;margin:0 0 4px!important}
+.legal .wrap{column-gap:0!important}
+.legal .pp-link{margin-left:.2em}
+@media(min-width:1001px) and (max-height:960px){.inv-page .ph{aspect-ratio:1.18/1!important}}
