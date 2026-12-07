@@ -273,21 +273,3 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
   }, { passive: true });
 })();
 
-/* 10. Łódź: godzina i temperatura w stopce */
-(function () {
-  var t = document.querySelectorAll('.lz-t'), w = document.querySelectorAll('.lz-w');
-  if (!t.length) return;
-  function tick() {
-    var s; try { s = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' }).format(new Date()); } catch (e) { return; }
-    t.forEach(function (el) { el.textContent = s; });
-  }
-  tick(); setInterval(tick, 20000);
-  var cached; try { cached = JSON.parse(sessionStorage.getItem('lzw') || 'null'); } catch (e) {}
-  function show(v) { if (v === null || v === undefined || isNaN(v)) return; w.forEach(function (el) { el.textContent = (v > 0 ? '' : '') + v + '°C'; }); }
-  if (cached && Date.now() - cached.at < 1800000) { show(cached.t); return; }
-  if (!window.fetch) return;
-  fetch('/api/weather').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    if (!j || j.t === null) return; show(j.t);
-    try { sessionStorage.setItem('lzw', JSON.stringify({ t: j.t, at: Date.now() })); } catch (e) {}
-  }).catch(function () {});
-})();
