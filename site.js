@@ -67,7 +67,7 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
     document.addEventListener('mouseover', function (e) {
       var t = e.target;
       var big = t.closest && t.closest('.work .ph, .pano');
-      var lnk = !big && t.closest && t.closest('a, button');
+      var lnk = !big && t.closest && t.closest('a, button') && !t.closest('.a2-plist');
       if (big) { var w = big.closest('.work'); var h = w && w.querySelector('h3'); c.firstChild.textContent = h ? h.textContent : (document.documentElement.lang === 'en' ? 'Projects' : 'Inwestycje'); }
       c.classList.toggle('big', !!big); c.classList.toggle('link', !!lnk);
     });
