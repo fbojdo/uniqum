@@ -1045,7 +1045,7 @@ body.lb-on{overflow:hidden}
 .ui-on .hero-copy .ln:nth-child(2) i{animation-delay:1.68s!important}
 .ui-on .hero-copy .ln:nth-child(4) i{animation-delay:1.8s!important}
 .ui-on .hero-copy .ln:nth-child(5) i{animation-delay:1.92s!important}
-@media(prefers-reduced-motion:reduce){.ui-on .ui-intro{display:none}}
+@media(prefers-reduced-motion:reduce){.ui-logo{animation:uiFade .6s ease .05s forwards}.ui-logo .lg-dot{animation:none}}
 /* 6 Sierpnia: widoczny parter */
 #w08 .ph img{object-position:50% 80%!important}
 /* ===== Polityka prywatności ===== */
@@ -1184,3 +1184,5 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .a2-plist .pl:hover .cap,.a2-plist .pl:focus-visible .cap{opacity:1}
 .a2-plist .pl-cap .lg img{height:30px;width:auto}
 @media(max-width:900px){.a2-plist .pl .lg{transform:scale(.85);transform-origin:left center}.a2-plist .pl img{transform:none}}
+
+@keyframes uiFade{to{opacity:1}}
