@@ -235,28 +235,41 @@ var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){a.classList.a
   els.forEach(function (e) { io.observe(e); });
 })();
 
-/* 6. podgląd zdjęcia projektu po najechaniu na punkt mapy */
+/* 6. podgląd zdjęcia projektu: najechanie (desktop) lub kliknięcie / dotknięcie punktu mapy */
 (function () {
   var map = document.querySelector('.rmap'); if (!map) return;
   var pre = location.pathname.indexOf('/en/') > -1 ? '../' : '';
   var IMG = { '01': 't17', '02': 'n75', '03': 'roosevelta-18', '04': 'wschodnia-19-realizacja', '05': 'lakowa-12', '06': 'pomorska-10', '07': 'lakowa-14', '08': '6-sierpnia-37' };
   var box = document.createElement('div'); box.className = 'rm-prev'; box.innerHTML = '<img alt="">';
-  map.appendChild(box); var im = box.querySelector('img');
+  map.appendChild(box); var im = box.querySelector('img'), cur = null, pinned = false;
+  var hover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function show(a) {
+    var n = a.getAttribute('data-w'); if (!IMG[n]) return;
+    im.src = pre + 'img/' + IMG[n] + '.jpg'; im.alt = a.querySelector('.rm-name').textContent;
+    var mr = map.getBoundingClientRect(), r = a.querySelector('.rm-n').getBoundingClientRect();
+    var w = box.offsetWidth || 180, h = w * .75;
+    var x = r.left - mr.left + r.width / 2 - w / 2, y = r.top - mr.top - h - 10;
+    if (y < 6) y = r.bottom - mr.top + 10;
+    x = Math.max(6, Math.min(mr.width - w - 6, x));
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+    if (cur && cur !== a) cur.setAttribute('aria-expanded', 'false');
+    cur = a; a.setAttribute('aria-expanded', 'true'); box.classList.add('on');
+  }
+  function hide() { box.classList.remove('on'); if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; pinned = false; }
   map.querySelectorAll('.rm-pt').forEach(function (a) {
-    var n = (a.getAttribute('href') || '').split('#w')[1];
-    if (!IMG[n]) return;
-    var pic = new Image(); pic.src = pre + 'img/' + IMG[n] + '.jpg';
-    a.addEventListener('mouseenter', function () {
-      im.src = pic.src;
-      var mr = map.getBoundingClientRect(), r = a.querySelector('.rm-n').getBoundingClientRect();
-      var x = r.left - mr.left + r.width / 2 - 90, y = r.top - mr.top - 135 - 10;
-      if (y < 6) y = r.bottom - mr.top + 10;
-      x = Math.max(6, Math.min(mr.width - 186, x));
-      box.style.left = x + 'px'; box.style.top = y + 'px';
-      box.classList.add('on');
+    var n = a.getAttribute('data-w'); if (IMG[n]) { var p = new Image(); p.src = pre + 'img/' + IMG[n] + '.jpg'; }
+    if (hover) {
+      a.addEventListener('mouseenter', function () { if (!pinned) show(a); });
+      a.addEventListener('mouseleave', function () { if (!pinned) hide(); });
+    }
+    a.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (cur === a && (pinned || !hover)) { hide(); return; }
+      show(a); pinned = true;
     });
-    a.addEventListener('mouseleave', function () { box.classList.remove('on'); });
   });
+  document.addEventListener('click', function (e) { if (cur && !e.target.closest('.rm-pt')) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 
 /* 10. magnetyczne dane kontaktowe */

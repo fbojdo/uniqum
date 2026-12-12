@@ -1186,3 +1186,10 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 @media(max-width:900px){.a2-plist .pl .lg{transform:scale(.85);transform-origin:left center}.a2-plist .pl img{transform:none}}
 
 @keyframes uiFade{to{opacity:1}}
+/* map points: buttons that show a small photo (no link) */
+button.rm-pt{background:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.rm-pt:focus-visible .rm-n{outline:2px solid var(--accent);outline-offset:3px}
+.rm-pt[aria-expanded="true"] .rm-n{background:var(--accent)}
+.rm-pt[aria-expanded="true"] .rm-name{color:var(--accent)}
+@media(hover:none){.rm-prev{display:block}}
+@media(max-width:600px){.rm-prev{width:128px}}
