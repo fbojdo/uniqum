@@ -1193,3 +1193,33 @@ button.rm-pt:focus-visible .rm-n{outline:2px solid var(--accent);outline-offset:
 .rm-pt[aria-expanded="true"] .rm-name{color:var(--accent)}
 @media(hover:none){.rm-prev{display:block}}
 @media(max-width:600px){.rm-prev{width:128px}}
+
+/* ===== czytelność, podpisy wizualizacji, lżejsze ziarno ===== */
+/* drobny tekst: ciemniejszy i odrobinę większy */
+:root{--muted:#69645D}
+.legal{font-size:12px!important;letter-spacing:.02em!important}
+.home .legal,.dark-page .legal{color:rgba(242,238,231,.66)!important}
+.home .legal b,.dark-page .legal b{color:rgba(242,238,231,.88)!important}
+.legal .pp-link{opacity:1}
+.work .addr{font-size:13px!important;font-weight:400!important}
+.a2-pillar p{font-size:15px}
+.a2-people .ab-person p{font-size:14.5px!important}
+.nav .lang{font-size:12px!important}
+.lb-cap .n{font-size:12px;color:rgba(242,238,231,.66)}
+.lb-cap .a{color:rgba(242,238,231,.72)}
+.rmap-attr{font-size:10px;color:rgba(22,21,20,.7)}
+/* podpis zdjęcia na pierwszym ekranie */
+.slide-cap{position:absolute;right:var(--pad);bottom:clamp(20px,3.2vh,32px);z-index:2;margin:0;font-size:12px;line-height:1.4;letter-spacing:.01em;color:rgba(242,238,231,.86);text-align:right}
+/* ziarno: faktura bez przyciemniania tła */
+body::before{opacity:.018!important;mix-blend-mode:normal!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .08 3 0 0 0 -1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")!important}
+/* te same grubości na pierwszym ekranie i w „O nas” */
+.hero-copy h1 i{font-weight:600!important}
+.hero-copy h1 i.lt{font-weight:300!important}
+.a2-title b i.lt{font-weight:300;font-style:normal}
+/* stopka: Instagram i polityka prywatności */
+.legal .leg-links{display:inline-flex;gap:1.6em}
+.legal .leg-links .pp-link{margin-left:0}
+.legal .leg-links .pp-link::before{content:none}
+@media(max-width:700px){.legal .leg-links{margin-top:10px}}
+/* druga warstwa ziarna przyciemniała papier, zostaje jedna */
+body::after{display:none!important}
