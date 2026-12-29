@@ -1245,3 +1245,24 @@ body::after{display:none!important}
 .hdr.stuck{background:rgba(243,240,234,.94)!important}
 .dark-page .hdr.stuck{background:rgba(22,21,20,.92)!important}
 @media(max-width:700px){.legal .leg-links{gap:0 1.6em}}
+
+/* kontakt: pół strony czerni, pół strony zdjęcia, jak początki działów w księdze */
+.ct-photo{position:relative;margin:0;overflow:hidden}
+.ct-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ct-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,21,20,.62),rgba(22,21,20,0) 24%,rgba(22,21,20,0) 80%,rgba(22,21,20,.5));pointer-events:none}
+@media(min-width:901px){
+ main.contact-page{position:relative}
+ .ct-photo{position:absolute;top:0;right:0;bottom:0;width:50%}
+ .dark-page main.contact-page .ct.ct-split{padding-left:var(--pad)!important}
+ .ct-split .ct-title{font-size:clamp(40px,4.7vw,88px)!important}
+}
+@media(max-width:900px){.ct-photo{aspect-ratio:1/1;margin:8px var(--pad) 48px}.ct-photo .slide-cap{right:14px;bottom:12px}.ct-photo::after{background:linear-gradient(rgba(22,21,20,0) 78%,rgba(22,21,20,.5))}}
+/* jasna elewacja pod napisem na pierwszym ekranie */
+.slide[data-name="Narutowicza 75A"]::after{content:"";position:absolute;inset:0;background:linear-gradient(78deg,rgba(22,21,20,.62),rgba(22,21,20,.34) 34%,rgba(22,21,20,0) 62%);pointer-events:none}
+/* mapa: bez łączników, pary domów rozsunięte */
+.rm-dot{display:none}
+@media(max-width:600px){.rm-pt[data-w="04"],.rm-pt[data-w="05"]{margin-top:-4px}.rm-pt[data-w="06"],.rm-pt[data-w="07"]{margin-top:5px}}
+.pp-h b{font-weight:600}
+@media(min-width:901px){.dark-page main.contact-page{min-height:calc(100svh - 107px)!important}.dark-page main.contact-page .ct.ct-split{padding-bottom:64px!important;min-height:0!important}}
+.ct-photo::after{background:linear-gradient(rgba(22,21,20,.62),rgba(22,21,20,0) 24%,rgba(22,21,20,0) 74%,rgba(22,21,20,.74))}
+@media(max-width:900px){.ct-photo::after{background:linear-gradient(rgba(22,21,20,0) 70%,rgba(22,21,20,.7))}.slide[data-name="Narutowicza 75A"]::after{background:linear-gradient(rgba(22,21,20,0) 30%,rgba(22,21,20,.5) 58%,rgba(22,21,20,.45))}}
