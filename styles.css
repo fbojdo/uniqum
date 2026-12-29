@@ -1193,3 +1193,19 @@ button.rm-pt:focus-visible .rm-n{outline:2px solid var(--accent);outline-offset:
 .rm-pt[aria-expanded="true"] .rm-name{color:var(--accent)}
 @media(hover:none){.rm-prev{display:block}}
 @media(max-width:600px){.rm-prev{width:128px}}
+
+/* odnośniki do stron inwestycji */
+.work .cap .www{grid-column:2;justify-self:start;font-size:14px;color:var(--bronze);padding:8px 0}
+.work .cap .www:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* strona dla osób z Instagrama (adres w opisie profilu) */
+.ig-page main{min-height:calc(100svh - 120px);display:flex;align-items:center}
+.ig{color:#F2EEE7;width:100%;max-width:640px;margin:0 auto;padding-top:120px;padding-bottom:56px}
+.ig h1{font-size:clamp(34px,9vw,56px);line-height:1.02;margin:0 0 28px}
+.ig a.ig-l{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-top:1px solid rgba(242,238,231,.18)}
+.ig a.ig-l:last-child{border-bottom:1px solid rgba(242,238,231,.18)}
+.ig a.ig-l img{width:84px;height:64px;object-fit:cover}
+.ig a.ig-l b{display:block;font-weight:400;font-size:21px;letter-spacing:-.02em}
+.ig a.ig-l small{display:block;font-size:14px;opacity:.65}
+.ig a.ig-l i{font-style:normal;opacity:.6}
+.ig a.ig-t{grid-template-columns:1fr auto;min-height:64px}
