@@ -1,1 +1,8 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/n75", "destination": "https://n75.vercel.app/nowa/?utm_source=druk&utm_medium=pdf&utm_campaign=katalog", "permanent": false },
+    { "source": "/lakowa12", "destination": "https://lakowa12-rouge.vercel.app/?utm_source=druk&utm_medium=pdf&utm_campaign=katalog", "permanent": false }
+  ]
+}
